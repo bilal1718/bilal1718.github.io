@@ -2,20 +2,18 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: # leaving blank so full name is used
+title: Muhammad Bilal
 first_name: Muhammad
 middle_name:
 last_name: Bilal
 contact_note: >
   Best way to reach me is via email.
-description: >
-  Software Engineering student at GIK Institute, interested in multimodal AI,
-  computer vision, and efficient deep learning systems.
+description: "I study how machines learn new things, and why they lose old ones."
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with
   <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: muhammad bilal, giki, software engineering, computer vision, multimodal AI, deep learning
+keywords: continual learning, forgetting, language models, evaluation
 lang: en
 icon: ⚛️
 
@@ -42,7 +40,7 @@ external_services:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false # true pins the footer bar over the text while scrolling
 search_enabled: false # set true to add the "ctrl k" search box to the navbar
 socials_in_search: false
 posts_in_search: true
@@ -54,7 +52,7 @@ max_width: 930px
 # Open Graph & Schema.org
 # -----------------------------------------------------------------------------
 
-serve_og_meta: false
+serve_og_meta: true # makes the description above show up in link previews
 serve_schema_org: false
 og_image:
 
@@ -81,7 +79,7 @@ bing_site_verification:
 # -----------------------------------------------------------------------------
 
 blog_name: Muhammad Bilal
-blog_description: Thoughts on research and engineering
+blog_description: My thoughts on how models learn, forget and get evaluated.
 permalink: /blog/:year/:title/
 lsi: false
 
@@ -123,12 +121,13 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
+  # "output: false" keeps the theme's sample news and projects off the site
   news:
     defaults:
       layout: post
-    output: true
+    output: false
   projects:
-    output: true
+    output: false
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -162,7 +161,16 @@ exclude:
   - lighthouse_results/
   - package.json
   - package-lock.json
+  # Theme sample pages, not published. To use one, delete its line here.
   - _pages/about_einstein.md
+  - _pages/books.md
+  - _pages/cv.md
+  - _pages/dropdown.md
+  - _pages/news.md
+  - _pages/profiles.md
+  - _pages/projects.md
+  - _pages/repositories.md
+  - _pages/teaching.md
   - _posts_examples/ # theme demo posts, kept only as a syntax reference
   - BLOGGING.md
   - start-site.bat
@@ -339,24 +347,15 @@ enable_masonry:             true
 enable_math:                true
 enable_tooltips:            false
 enable_darkmode:            true
-enable_navbar_social:       false  # keeps the navbar to: about, blog, theme toggle
+enable_navbar_social:       false  # keeps the navbar to: about, publications, blog, theme toggle
 enable_project_categories:  true
 enable_medium_zoom:         true
 enable_progressbar:         true
 enable_video_embedding:     false
 
 # -----------------------------------------------------------------------------
-# Social links — shown in navbar and footer
+# Contact links — edit them in _data/socials.yml, not here
 # -----------------------------------------------------------------------------
-
-# Add these under your _data/socials.yml or directly if al-folio uses _config.yml
-# al-folio reads social links from here:
-email: muhbil171845@gmail.com
-github_username: bilal1718
-linkedin_username: muhammad-bilal-61bb43266
-# twitter_username:   # leaving blank — you don't use it
-# google_scholar:     # add once you create a profile
-# orcid:              # add later
 
 # -----------------------------------------------------------------------------
 # Library versions — leave exactly as original

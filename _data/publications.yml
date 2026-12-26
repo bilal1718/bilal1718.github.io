@@ -1,0 +1,37 @@
+# Everything on the publications page comes from this file. Newest paper first.
+#
+# To add a link: paste the URL between the quotes after "url:".
+# While a url is empty (""), its button shows greyed out and cannot be clicked.
+# "earlier: true" puts a paper under the "Earlier work" heading.
+
+- title: "When Does a Random Subset Preserve the Full-Benchmark Model Ranking?"
+  venue: "ICLR 2027"
+  authors: "Muhammad Bilal, Alexander Rubinstein, Arnas Uselis, Seong Joon Oh"
+  description: "Testing every language model on every benchmark question is expensive. We asked: if you test models on only a random part of a benchmark, do they still rank in the same order? It depends less on how many questions you pick, and more on how well those questions tell the models apart."
+  links:
+    - name: pdf
+      url: ""
+    - name: code
+      url: ""
+
+- title: "LightFusionNet: A Lightweight Multimodal Fusion Framework Combining Facial Dynamics and rPPG Signals for Depression Severity Detection"
+  venue: "International Conference on AI in Healthcare (AIiH), UK, 2026"
+  authors: "M. Bilal, M. T. Khan, F. Shafait, H. A. Khan"
+  earlier: true
+  description: "Can a small, lightweight model estimate how severe someone's depression is from a face video? We combined facial expressions with rPPG (heart-rate signals read from tiny colour changes in the skin) into one compact model."
+  links:
+    - name: pdf
+      url: "https://tukl.seecs.nust.edu.pk/members/projects/conference/LightFusionNet-A-Lightweight-Multimodal-Fusion-Framework-Combining-Facial-Dynamics-and-rPPG-Signals-for-Depression-Severity-Detection.pdf"
+    - name: publisher
+      url: "https://link.springer.com/chapter/10.1007/978-3-032-35390-0_1"
+    - name: code
+      url: "https://github.com/dll-ncai/Facial_Expression_Depression_Recognition/tree/main/LightFusionNet"
+
+- title: "Personality Trait Identification Using Deep Learning and NLP: A Survey"
+  venue: "Global Conference on Wireless and Optical Technologies (GCWOT), 2026"
+  authors: "M. Bilal, G. Abbas"
+  earlier: true
+  description: "A survey of how deep learning and natural language processing are used to identify people's personality traits, and what the open challenges are."
+  links:
+    - name: paper
+      url: "https://ieeexplore.ieee.org/abstract/document/11499489"

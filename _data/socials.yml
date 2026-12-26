@@ -1,16 +1,8 @@
-# Social links shown on the about page (and in the navbar if
-# enable_navbar_social is true in _config.yml).
-# Uncomment a line to turn that icon on. Order here = order on the page.
+# Contact links on the about page. Change a value here and the page updates.
+# (Your email is written directly in _pages/about.md, as "name [at] ..." text,
+# so that spam bots cannot collect it from the site.)
 
-email: muhbil171845@gmail.com
-
-# cv_pdf: /assets/pdf/cv.pdf          # link to a CV PDF placed in assets/pdf/
-# github_username:                    # your GitHub username
-# linkedin_username:                  # the bit after /in/ in your LinkedIn URL
-# scholar_userid:                     # Google Scholar ID
-# x_username:                         # X / Twitter handle, without the @
-# orcid_id:
-# semanticscholar_id:
-# researchgate_profile:
-# inspirehep_id:
-# rss_icon: true                      # RSS feed icon
+scholar_userid: dbmmuT8AAAAJ
+github_username: bilal1718
+x_username: mbilal_ml
+linkedin_username: muhammad-bilal-61bb43266 # the bit after /in/ in your LinkedIn URL

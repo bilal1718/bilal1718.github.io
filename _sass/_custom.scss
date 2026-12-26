@@ -154,3 +154,267 @@
     border-radius: 3px;
   }
 }
+
+/* --- About page ------------------------------------------------------------
+   Everything below only touches the about page. Blog posts are not affected. */
+
+.about-page {
+  line-height: 1.75;
+  padding-bottom: 2rem;
+
+  .post-header {
+    margin: 2.5rem 0 3.5rem;
+  }
+
+  .post-title {
+    font-family: "Roboto Slab", serif;
+    font-size: clamp(1.9rem, 1.2rem + 3vw, 2.9rem);
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 1.25rem;
+  }
+
+  .desc {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--about-quiet-color);
+    margin-bottom: 0;
+  }
+
+  article {
+    max-width: 43rem;
+    font-size: 1.05rem;
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 3.25rem 0 0.9rem;
+    }
+
+    p {
+      margin-bottom: 1.1rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.7rem;
+    }
+  }
+
+  article .aside {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--about-quiet-color);
+  }
+
+  .pull-quote {
+    margin: 3.5rem 0 0;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--global-divider-color);
+
+    .pull-quote-text {
+      font-family: "Roboto Slab", serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      margin-bottom: 0.35rem;
+    }
+
+    .pull-quote-source {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--about-quiet-color);
+      margin-bottom: 0;
+    }
+  }
+
+  article .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin: 0;
+    }
+
+    .contact-email {
+      flex-basis: 100%;
+    }
+  }
+
+  article .about-footnote {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--about-quiet-color);
+    margin: 4rem 0 0;
+  }
+}
+
+/* Softer than body text, but still easy to read in both themes. */
+:root {
+  --about-quiet-color: #666;
+}
+
+html[data-theme="dark"] {
+  --about-quiet-color: #a3a3a3;
+}
+
+/* --- Fading line -----------------------------------------------------------
+   The line fades once it is on screen (assets/js/memory-fade.js adds
+   "is-fading"). Hover, tap or keyboard focus brings it back. */
+
+.about-page .memory {
+  margin: 2.25rem 0 0.25rem;
+  outline-offset: 0.5rem;
+
+  .memory-line {
+    font-family: "Roboto Slab", serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.55;
+    margin-bottom: 0.3rem;
+  }
+
+  .memory-found {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--about-quiet-color);
+    margin-bottom: 0;
+    opacity: 0;
+  }
+}
+
+/* "!important" is needed: the theme briefly forces its own fast transition on
+   everything at page load and when the light/dark button is clicked. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .about-page .memory {
+    --memory-return: opacity 0.9s ease, color 0.75s;
+
+    .memory-line,
+    .memory-found {
+      transition: var(--memory-return) !important;
+    }
+
+    &.is-fading .memory-line {
+      opacity: 0.15; /* never lower than this, so the text can still be read */
+      transition:
+        opacity 7s ease-in 1.5s,
+        color 0.75s !important; /* fade for 7s, after a 1.5s pause to read it */
+    }
+
+    &.is-fading.is-found,
+    &.is-fading:focus-visible {
+      .memory-line,
+      .memory-found {
+        opacity: 1;
+        transition: var(--memory-return) !important;
+      }
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .about-page .memory.is-fading:hover {
+    .memory-line,
+    .memory-found {
+      opacity: 1;
+      transition: var(--memory-return) !important;
+    }
+  }
+}
+
+/* --- Blog index header -----------------------------------------------------
+   Scales down on phones, where the big name used to run off the screen. */
+
+.header-bar {
+  h1 {
+    font-size: clamp(2.75rem, 12vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+  }
+}
+
+/* --- Publications page -----------------------------------------------------
+   The papers themselves are in _data/publications.yml. */
+
+.paper-list {
+  max-width: 47rem;
+
+  .paper {
+    margin-bottom: 2.75rem;
+  }
+
+  p {
+    margin-bottom: 0.4rem;
+  }
+
+  .paper-head {
+    line-height: 1.6;
+  }
+
+  .paper-title {
+    font-weight: 700;
+  }
+
+  .paper-venue,
+  .paper-authors {
+    color: var(--about-quiet-color);
+  }
+
+  .paper-authors {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .paper-description {
+    line-height: 1.7;
+  }
+
+  .paper-venue {
+    margin-right: 0.2rem;
+  }
+
+  .paper-links {
+    white-space: nowrap;
+  }
+
+  .paper-link {
+    display: inline-block;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-weight: 400;
+    padding: 0.05rem 0.5rem;
+    margin-right: 0.15rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+
+    &:hover {
+      border-color: currentcolor;
+      text-decoration: none;
+    }
+  }
+
+  .paper-link-empty {
+    color: var(--about-quiet-color);
+    border-style: dashed;
+
+    &:hover {
+      border-color: var(--global-divider-color);
+    }
+  }
+
+  .paper-subheading {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--about-quiet-color);
+    margin: 4rem 0 1.75rem;
+  }
+}

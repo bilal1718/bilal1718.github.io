@@ -1,0 +1,21 @@
+{% comment %} One paper on the publications page. Usage: include paper.liquid paper=paper {% endcomment %}
+{% assign paper = include.paper %}
+<div class="paper">
+  <p class="paper-head">
+    <strong class="paper-title">{{ paper.title }}</strong>
+    <span class="paper-venue">&middot; {{ paper.venue }}</span>
+    <span class="paper-links">
+      {% for link in paper.links %}
+        {% if link.url and link.url != '' %}
+          <a class="paper-link" href="{{ link.url }}">{{ link.name }}</a>
+        {% else %}
+          <span class="paper-link paper-link-empty">{{ link.name }}</span>
+        {% endif %}
+      {% endfor %}
+    </span>
+  </p>
+  <p class="paper-authors">
+    {{ paper.authors | replace: 'Muhammad Bilal', '<strong>Muhammad Bilal</strong>' | replace: 'M. Bilal', '<strong>M. Bilal</strong>' }}
+  </p>
+  <p class="paper-description">{{ paper.description | smartify }}</p>
+</div>

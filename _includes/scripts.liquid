@@ -368,6 +368,11 @@
   <script src="{{ '/assets/js/tabs.min.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
+{% if page.memory_fade %}
+  <!-- The line on the about page that fades and comes back -->
+  <script defer src="{{ '/assets/js/memory-fade.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
 {% if site.back_to_top %}
   <!-- Back to Top -->
   <script src="{{ '/assets/js/vanilla-back-to-top.min.js' | relative_url | bust_file_cache }}"></script>
