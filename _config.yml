@@ -15,7 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: continual learning, forgetting, language models, evaluation
 lang: en
-icon: ⚛️
+icon: favicon.png # the browser tab icon, stored in assets/img/
 
 url: https://bilal1718.github.io
 baseurl: ""
